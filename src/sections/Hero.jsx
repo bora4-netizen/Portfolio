@@ -5,9 +5,8 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import { Github, Linkedin, ArrowRight, Sparkles } from 'lucide-react'
+import { Github, Linkedin, ArrowRight, Star, Atom, Code } from 'lucide-react'
 import Button from '../components/Button'
-import heroVisual from '../assets/images/hero-visual.svg'
 import { fadeUp, staggerContainer } from '../lib/animations'
 
 const socials = [
@@ -76,7 +75,7 @@ export default function Hero() {
         </motion.span>
       ))}
 
-      <div className="container-px relative z-10 grid items-center gap-14 pb-20 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="container-px relative z-10 grid items-center gap-14 pb-20 lg:grid-cols-[1fr_1.1fr] lg:gap-8">
         {/* left */}
         <motion.div
           variants={staggerContainer}
@@ -97,20 +96,20 @@ export default function Hero() {
 
           <motion.p
             variants={fadeUp}
-            className="text-sm font-medium uppercase tracking-[0.35em] text-secondary"
+            className="text-base font-extrabold uppercase tracking-[0.3em] sm:text-lg text-secondary"
           >
             Hello, I&apos;m
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
-            className="text-balance text-5xl font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl"
+            className="text-balance text-5xl font-extrabold leading-[1.05] sm:text-7xl xl:text-[5.5rem]"
           >
             Bora <span className="gradient-text-animated">Chork</span>
           </motion.h1>
 
           <motion.div variants={fadeUp} className="flex items-center gap-3">
-            <Sparkles className="h-5 w-5 text-primary" />
+            <Star className="h-6 w-6 fill-primary text-primary" />
             <p className="text-lg font-semibold text-ink sm:text-xl">
               Full-Stack Developer
             </p>
@@ -118,7 +117,7 @@ export default function Hero() {
 
           <motion.h2
             variants={fadeUp}
-            className="max-w-xl text-balance text-2xl font-semibold leading-snug text-ink/90 sm:text-3xl"
+            className="max-w-xl text-balance text-2xl font-extrabold leading-tight text-ink sm:text-[2rem]"
           >
             Building Digital Experiences That Make an Impact.
           </motion.h2>
@@ -151,9 +150,9 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={s.label}
-                className="grid h-11 w-11 place-items-center rounded-full border border-hairline bg-ink/5 text-muted transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary"
+                className="grid h-12 w-12 place-items-center rounded-full bg-ink/5 text-ink transition-all hover:-translate-y-0.5 hover:text-primary"
               >
-                <s.icon className="h-5 w-5" />
+                <s.icon className="h-6 w-6" />
               </a>
             ))}
           </motion.div>
@@ -172,11 +171,7 @@ export default function Hero() {
             className="relative"
           >
             <div className="absolute inset-0 -z-10 rounded-full bg-primary/30 blur-[90px]" />
-            <img
-              src={heroVisual}
-              alt="Creative developer illustration of Bora Chork"
-              className="w-full drop-shadow-2xl"
-            />
+            <HeroArt className="h-auto w-full lg:scale-110" />
           </motion.div>
         </motion.div>
       </div>
@@ -186,17 +181,148 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted sm:flex"
+        className="absolute bottom-0 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted sm:flex"
       >
         <span className="text-xs uppercase tracking-[0.3em]">Scroll</span>
-        <span className="flex h-9 w-5 items-start justify-center rounded-full border border-hairline p-1">
-          <motion.span
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity }}
-            className="h-1.5 w-1.5 rounded-full bg-secondary"
-          />
-        </span>
+        <motion.span
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity }}
+          className="h-2.5 w-2.5 rounded-full bg-secondary"
+        />
+        <span className="h-6 w-px bg-ink/40" />
       </motion.div>
     </section>
+  )
+}
+
+const sparks = [
+  [836, 163, 16], [856, 316, 11], [713, 376, 9], [845, 572, 15],
+  [1194, 178, 12], [1221, 214, 9], [1184, 367, 13], [1099, 591, 8],
+]
+
+const cubes = [
+  [946, 238, 26], [1054, 259, 12], [1027, 299, 26], [1112, 409, 27],
+  [834, 470, 13], [1167, 475, 17], [1085, 619, 17],
+]
+
+const tiles = [
+  { icon: Atom, x: 708, y: 215, r: -12, color: '#45dcf5', delay: 0 },
+  { icon: Github, x: 1015, y: 123, r: 9, color: '#e9e6ff', delay: 1.2 },
+  { icon: Code, x: 1203, y: 251, r: 10, color: '#e9e6ff', delay: 2.4 },
+]
+
+const codeLines = [
+  [14, 46, '#8f7bff'], [22, 70, '#ff7aa8'], [30, 52, '#5fd8ff'],
+  [30, 64, '#ff9f7a'], [22, 40, '#8f7bff'], [14, 58, '#5fd8ff'],
+]
+
+const ringA = 'M1354 405C1340 500 1060 600 860 580C720 565 590 500 598 421'
+const ringB = 'M655 592C660 665 800 692 945 686C1130 675 1310 590 1345 505'
+
+const float = (delay) => ({
+  animate: { y: [0, -10, 0] },
+  transition: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay },
+})
+
+function HeroArt({ className = '' }) {
+  return (
+    <svg
+      viewBox="585 105 790 610"
+      className={`overflow-visible ${className}`}
+      role="img"
+      aria-label="Glowing orb with developer icons"
+    >
+      <defs>
+        <radialGradient id="hero-orb" cx="56%" cy="46%" r="60%">
+          <stop offset="0" stopColor="#3f7cf8" />
+          <stop offset=".45" stopColor="#508bfa" />
+          <stop offset=".75" stopColor="#7f9dfc" stopOpacity=".92" />
+          <stop offset="1" stopColor="#a779ff" stopOpacity=".85" />
+        </radialGradient>
+        <linearGradient id="hero-ring" gradientUnits="userSpaceOnUse" x1="600" y1="0" x2="1360" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity=".5" />
+          <stop offset=".3" stopColor="#b66cff" />
+          <stop offset=".65" stopColor="#fff" />
+          <stop offset="1" stopColor="#dff6ff" />
+        </linearGradient>
+        <linearGradient id="hero-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset=".7" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity=".35" />
+        </linearGradient>
+        <linearGradient id="hero-tile" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#26245c" />
+          <stop offset=".7" stopColor="#121338" />
+        </linearGradient>
+        <mask id="hero-mask" maskUnits="userSpaceOnUse" x="700" y="130" width="630" height="620">
+          <rect x="700" y="150" width="630" height="580" fill="url(#hero-fade)" />
+        </mask>
+        <filter id="hero-b6" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+        <filter id="hero-b18" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="18" />
+        </filter>
+      </defs>
+
+      {/* back half of the rings */}
+      <g fill="none" stroke="url(#hero-ring)" strokeWidth="3" strokeLinecap="round" opacity=".7">
+        <path d="M598 421C590 365 760 318 930 316" />
+        <path d="M1130 322C1260 335 1362 366 1354 405" />
+      </g>
+
+      {/* orb */}
+      <g mask="url(#hero-mask)">
+        <circle cx="1015" cy="440" r="270" fill="#a583ff" opacity=".65" filter="url(#hero-b18)" />
+        <circle cx="1015" cy="440" r="267" fill="url(#hero-orb)" />
+        <circle cx="1015" cy="440" r="250" fill="none" stroke="#9a6cff" strokeWidth="30" opacity=".5" filter="url(#hero-b18)" />
+        <circle cx="1015" cy="440" r="267" fill="none" stroke="#eee8ff" strokeWidth="2.5" opacity=".85" />
+      </g>
+      <ellipse cx="900" cy="640" rx="170" ry="100" fill="#9a62ff" opacity=".38" filter="url(#hero-b18)" />
+
+      {/* front half of the rings */}
+      <g fill="none" stroke="url(#hero-ring)" strokeLinecap="round">
+        <path d={`${ringA} ${ringB}`} strokeWidth="12" opacity=".8" filter="url(#hero-b6)" />
+        <path d={ringA} strokeWidth="3" />
+        <path d={ringB} strokeWidth="4.5" />
+        <path d="M655 592C654 560 690 538 745 522" strokeWidth="3" opacity=".8" />
+      </g>
+
+      {cubes.map(([x, y, s]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width={s} height={s} rx={s / 4} fill="#46dcff" opacity=".55" />
+      ))}
+
+      {sparks.map(([x, y, s], i) => (
+        <motion.path
+          key={`${x}-${y}`}
+          d={`M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z`}
+          fill="#fff"
+          animate={{ opacity: [1, 0.3, 1] }}
+          transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.3 }}
+        />
+      ))}
+
+      {tiles.map(({ icon: Icon, x, y, r, color, delay }) => (
+        <motion.g key={x} {...float(delay)}>
+          <g transform={`rotate(${r} ${x + 50} ${y + 48})`}>
+            <rect x={x} y={y} width="100" height="96" rx="19" fill="url(#hero-tile)" stroke="#968cff" strokeOpacity=".5" strokeWidth="2" />
+            <Icon x={x + 18} y={y + 16} width={64} height={64} color={color} strokeWidth={1.8} />
+          </g>
+        </motion.g>
+      ))}
+
+      {/* code window */}
+      <motion.g {...float(0.6)}>
+        <g transform="translate(670 420) rotate(-9 62 50)">
+          <rect width="124" height="99" rx="9" fill="#1b1a48" stroke="#aaa0ff" strokeOpacity=".6" strokeWidth="1.5" />
+          <path d="M0 19V9Q0 0 9 0H115Q124 0 124 9V19Z" fill="#7473c4" />
+          {['#ff6b81', '#ffd166', '#4be3c1'].map((c, i) => (
+            <circle key={c} cx={10 + i * 9} cy="10" r="2.5" fill={c} />
+          ))}
+          {codeLines.map(([x, w, c], i) => (
+            <rect key={i} x={x} y={29 + i * 10} width={w} height="3" rx="1.5" fill={c} />
+          ))}
+        </g>
+      </motion.g>
+    </svg>
   )
 }

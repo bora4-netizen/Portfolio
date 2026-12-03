@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bora Chork | Full-Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+  --navy:#0e1646; --text:#3b4266; --pill:#e4e6f2; --page:#f9f8fe;
+  --grad:linear-gradient(90deg,#7c3cf5 0%,#3b82f6 50%,#0ccff0 100%);
+}
+body.dark{--navy:#f1f3ff;--text:#bcc2e6;--pill:#222a52;--page:#0b0f26}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:var(--navy);background:var(--page);transition:background .3s}
+a{text-decoration:none;color:inherit}
+
+/* ===== Background ===== */
+.hero{position:relative;width:100%;height:100vh;min-height:480px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 30% 45% at 52% 78%,rgba(190,150,255,.55),transparent 100%),
+    radial-gradient(ellipse 55% 85% at 82% 42%,rgba(120,165,255,.75),transparent 100%),
+    radial-gradient(ellipse 40% 55% at 100% 0%,rgba(130,200,255,.8),transparent 100%),
+    radial-gradient(ellipse 35% 50% at 60% 55%,rgba(200,170,255,.5),transparent 100%),
+    var(--page);}
+body.dark .hero{filter:saturate(1.1)}
+
+/* Design canvas: same size as the picture, scaled to fit the screen */
+.stage{position:absolute;width:1376px;height:768px;left:50%;top:50%;
+  transform:translate(-50%,-50%) scale(var(--s,1))}
+.abs{position:absolute;white-space:nowrap}
+
+/* ===== Header ===== */
+.logo-box{left:82px;top:24px;width:47px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#8b3cf7,#2f8cf5 55%,#0cd3ee);color:#fff;font-size:30px;font-weight:900}
+.logo-text{left:148px;top:31px;font-size:23px;line-height:32px;font-weight:800}
+nav a{position:absolute;top:37px;font-size:16px;line-height:22px;font-weight:500;color:var(--text);transition:color .2s}
+nav a:hover{color:#6d4df6}
+nav a.active{font-weight:800;color:var(--navy)}
+nav a.active::after{content:"";position:absolute;left:0;right:0;top:28px;height:3px;border-radius:3px;background:var(--grad)}
+.theme{left:1089px;top:26px;width:43px;height:43px;border:0;border-radius:50%;cursor:pointer;
+  background:rgba(120,140,210,.16);color:var(--navy);font-size:20px;display:grid;place-items:center}
+
+/* ===== Buttons ===== */
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:40px;font-weight:700;
+  transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(90,90,230,.28)}
+.btn-grad{background:var(--grad);color:#fff}
+.btn-soft{background:var(--pill);color:var(--navy)}
+.cv{left:1148px;top:27px;width:157px;height:41px;font-size:16px}
+.explore{left:76px;top:550px;width:204px;height:51px;font-size:16px}
+.connect{left:299px;top:550px;width:165px;height:51px;font-size:16px}
+
+/* ===== Left content ===== */
+.badge{left:76px;top:123px;width:248px;height:34px;border-radius:30px;display:flex;align-items:center;
+  padding-left:13px;gap:8px;font-size:14px;font-weight:500;
+  background:linear-gradient(90deg,rgba(185,235,225,.45),rgba(205,205,235,.5))}
+.dot{width:12px;height:12px;border-radius:50%;background:#10c981;animation:pulse 2s infinite}
+.hello{left:76px;top:188px;font-size:18px;line-height:24px;font-weight:800;letter-spacing:5.2px;color:#2589c9}
+h1{left:72px;top:209px;font-size:88.5px;line-height:106px;font-weight:900;letter-spacing:-.4px}
+h1 span{background:linear-gradient(90deg,#8b3cf7 0%,#3b82f6 50%,#0cd3ee 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.star{left:76px;top:329px}
+.role{left:111px;top:326px;font-size:22px;line-height:30px;font-weight:800}
+h2{left:76px;top:380px;font-size:32.1px;line-height:38px;font-weight:800}
+.desc{left:76px;top:471px;font-size:18.6px;line-height:25px;color:var(--text)}
+.tag{left:63px;top:622px;width:84px;height:31px;border-radius:20px;background:var(--pill);
+  display:grid;place-items:center;font-size:15px;font-weight:500}
+.social{top:653px;width:52px;height:52px;border-radius:50%;background:var(--pill);display:grid;
+  place-items:center;font-size:27px;transition:transform .2s}
+.social:hover{transform:translateY(-4px)}
+
+/* ===== Scroll indicator ===== */
+.scroll{left:638px;top:698px;width:100px;height:70px;text-align:center;font-size:13px;line-height:18px;
+  letter-spacing:2.5px;color:var(--text);font-weight:500}
+.scroll i{position:absolute;left:45px;top:25px;width:10px;height:10px;border-radius:50%;background:#1f4f8f;
+  animation:bob 1.8s ease-in-out infinite}
+.scroll::after{content:"";position:absolute;left:49px;top:45px;width:1.5px;height:25px;background:#5a6791}
+
+/* ===== Right visual ===== */
+.art{position:absolute;inset:0;pointer-events:none}
+.art svg{position:absolute;inset:0;overflow:visible}
+.cube{position:absolute;border-radius:22%;background:rgba(110,150,235,.28);filter:blur(1px);
+  animation:float 7s ease-in-out infinite}
+.cube.cyan{background:rgba(70,220,255,.55)}
+.spark{position:absolute;background:#fff;filter:drop-shadow(0 0 6px #fff);animation:twinkle 2.6s ease-in-out infinite;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.tile{position:absolute;border-radius:19px;display:grid;place-items:center;color:#e9e6ff;
+  background:linear-gradient(145deg,#26245c,#121338 70%);border:2px solid rgba(150,140,255,.45);
+  box-shadow:0 14px 30px rgba(50,40,140,.35),inset 0 0 14px rgba(120,100,255,.25);
+  rotate:var(--r);animation:float 5s ease-in-out infinite}
+.t-react{left:708px;top:215px;width:102px;height:97px;--r:-12deg;font-size:70px;color:#45dcf5}
+.t-git{left:1015px;top:123px;width:100px;height:96px;--r:9deg;font-size:62px;animation-delay:-1.5s}
+.t-code{left:1203px;top:251px;width:101px;height:96px;--r:10deg;font-size:48px;animation-delay:-3s}
+.window{position:absolute;left:670px;top:420px;width:124px;height:99px;border-radius:9px;overflow:hidden;
+  background:#1b1a48;border:1.5px solid rgba(170,160,255,.6);rotate:-9deg;
+  box-shadow:0 14px 30px rgba(60,40,150,.35);animation:float 6s ease-in-out -2s infinite}
+.bar{height:19px;background:linear-gradient(90deg,#5a4aa8,#8fa6e8);display:flex;gap:4px;align-items:center;padding-left:8px}
+.bar b{width:5px;height:5px;border-radius:50%;background:#ff6b81}
+.bar b:nth-child(2){background:#ffd166}.bar b:nth-child(3){background:#4be3c1}
+.line{height:3px;border-radius:3px;margin-top:6px;margin-left:var(--x);width:var(--w);background:var(--c)}
+
+/* ===== Animations ===== */
+@keyframes float{50%{translate:0 -10px}}
+@keyframes twinkle{50%{opacity:.35;scale:.7}}
+@keyframes bob{50%{translate:0 8px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,201,129,.5)}100%{box-shadow:0 0 0 8px rgba(16,201,129,0)}}
+
+/* ===== Phone / small tablet ===== */
+@media (max-width:800px){
+  .hero{height:auto;min-height:100vh;overflow:hidden}
+  .stage{position:static;width:100%;height:auto;transform:none;padding:20px;display:flex;
+    flex-direction:column;align-items:flex-start}
+  .abs{position:static;white-space:normal}
+  .art,.scroll,nav,.theme{display:none}
+  .logo{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:34px}
+  .logo-box{display:grid;width:47px}
+  .cv{margin-left:auto;padding:0 16px;width:auto}
+  .badge{display:flex;margin-bottom:28px}
+  h1{font-size:clamp(44px,14vw,80px);line-height:1.15;margin-bottom:8px}
+  .role-row{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+  h2{font-size:28px;line-height:1.2;margin-bottom:14px}
+  h2 br,.desc br{display:none}
+  .desc{margin-bottom:28px}
+  .actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+  .explore,.connect{display:flex}
+  .tag{display:grid;margin-bottom:8px;padding:5px 0}
+  .socials{display:flex;gap:14px}
+  .social{display:grid}
+}
+</style>
+</head>
+<body>
+<main class="hero" id="home">
+  <div class="stage">
+
+    <!-- Right side artwork -->
+    <div class="art" aria-hidden="true">
+      <span class="cube" style="left:908px;top:103px;width:40px;height:40px;rotate:-15deg"></span>
+      <span class="cube" style="left:1262px;top:150px;width:46px;height:46px;rotate:14deg"></span>
+      <span class="cube" style="left:640px;top:170px;width:70px;height:70px;rotate:25deg;filter:blur(7px)"></span>
+      <span class="cube" style="left:1282px;top:495px;width:55px;height:55px;rotate:18deg;filter:blur(4px)"></span>
+      <span class="cube" style="left:1240px;top:640px;width:90px;height:90px;rotate:30deg;filter:blur(9px)"></span>
+
+      <svg width="1376" height="768" viewBox="0 0 1376 768">
+        <defs>
+          <radialGradient id="orb" cx="56%" cy="46%" r="60%">
+            <stop offset="0" stop-color="#3f7cf8"/>
+            <stop offset=".45" stop-color="#508bfa"/>
+            <stop offset=".75" stop-color="#7f9dfc" stop-opacity=".92"/>
+            <stop offset="1" stop-color="#a779ff" stop-opacity=".85"/>
+          </radialGradient>
+          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset=".7" stop-color="#fff"/>
+            <stop offset="1" stop-color="#fff" stop-opacity=".35"/>
+          </linearGradient>
+          <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="600" y1="0" x2="1360" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+            <stop offset=".3" stop-color="#b66cff"/>
+            <stop offset=".65" stop-color="#fff"/>
+            <stop offset="1" stop-color="#dff6ff"/>
+          </linearGradient>
+          <mask id="m"><rect x="700" y="150" width="620" height="580" fill="url(#fade)"/></mask>
+          <filter id="b6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="b18" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+        </defs>
+
+        <!-- back half of the rings -->
+        <g fill="none" stroke="url(#ring)" stroke-linecap="round">
+          <path d="M598 421 C590 365 760 318 930 316" stroke-width="3" opacity=".6"/>
+          <path d="M1130 322 C1260 335 1362 366 1354 405" stroke-width="3" opacity=".7"/>
+        </g>
+
+        <!-- glowing planet -->
+        <g mask="url(#m)">
+          <circle cx="1015" cy="440" r="270" fill="#a583ff" opacity=".65" filter="url(#b18)"/>
+          <circle cx="1015" cy="440" r="267" fill="url(#orb)"/>
+          <circle cx="1015" cy="440" r="250" fill="none" stroke="#9a6cff" stroke-width="30" opacity=".5" filter="url(#b18)"/>
+          <circle cx="1015" cy="440" r="262" fill="none" stroke="#b9a2ff" stroke-width="14" opacity=".7" filter="url(#b6)"/>
+          <circle cx="1015" cy="440" r="267" fill="none" stroke="#eee8ff" stroke-width="2.5" opacity=".85"/>
+        </g>
+
+        <ellipse cx="900" cy="640" rx="170" ry="100" fill="#9a62ff" opacity=".38" filter="url(#b18)"/>
+
+        <!-- front half of the rings -->
+        <g fill="none" stroke="url(#ring)" stroke-linecap="round">
+          <g filter="url(#b6)" stroke-width="12" opacity=".8">
+            <path d="M1354 405 C1340 500 1060 600 860 580 C720 565 590 500 598 421"/>
+            <path d="M655 592 C660 665 800 692 945 686 C1130 675 1310 590 1345 505"/>
+          </g>
+          <path d="M1354 405 C1340 500 1060 600 860 580 C720 565 590 500 598 421" stroke-width="3"/>
+          <path d="M655 592 C660 665 800 692 945 686 C1130 675 1310 590 1345 505" stroke-width="4.5"/>
+          <path d="M655 592 C654 560 690 538 745 522" stroke-width="3" opacity=".8"/>
+        </g>
+      </svg>
+
+      <span class="cube cyan" style="left:946px;top:238px;width:26px;height:27px"></span>
+      <span class="cube cyan" style="left:1054px;top:259px;width:12px;height:12px;rotate:-10deg"></span>
+      <span class="cube cyan" style="left:1027px;top:299px;width:26px;height:25px;rotate:-6deg;animation-delay:-2s"></span>
+      <span class="cube cyan" style="left:1112px;top:409px;width:27px;height:27px;rotate:-12deg;animation-delay:-4s"></span>
+      <span class="cube cyan" style="left:834px;top:470px;width:13px;height:13px"></span>
+      <span class="cube cyan" style="left:1167px;top:475px;width:17px;height:17px;rotate:15deg"></span>
+      <span class="cube cyan" style="left:1085px;top:619px;width:17px;height:17px"></span>
+
+      <span class="spark" style="left:820px;top:147px;width:32px;height:32px"></span>
+      <span class="spark" style="left:845px;top:305px;width:22px;height:22px"></span>
+      <span class="spark" style="left:704px;top:367px;width:18px;height:18px;animation-delay:-1s"></span>
+      <span class="spark" style="left:830px;top:557px;width:30px;height:30px;animation-delay:-1.7s"></span>
+      <span class="spark" style="left:1182px;top:166px;width:23px;height:23px;animation-delay:-.6s"></span>
+      <span class="spark" style="left:1213px;top:206px;width:17px;height:17px;animation-delay:-1.3s"></span>
+      <span class="spark" style="left:1171px;top:354px;width:26px;height:26px;animation-delay:-2s"></span>
+      <span class="spark" style="left:1092px;top:583px;width:15px;height:15px"></span>
+
+      <div class="tile t-react"><i class="fa-brands fa-react"></i></div>
+      <div class="tile t-git"><i class="fa-brands fa-github"></i></div>
+      <div class="tile t-code"><i class="fa-solid fa-code"></i></div>
+
+      <div class="window">
+        <div class="bar"><b></b><b></b><b></b></div>
+        <div class="line" style="--x:14px;--w:46px;--c:#8f7bff"></div>
+        <div class="line" style="--x:22px;--w:70px;--c:#ff7aa8"></div>
+        <div class="line" style="--x:30px;--w:52px;--c:#5fd8ff"></div>
+        <div class="line" style="--x:30px;--w:64px;--c:#ff9f7a"></div>
+        <div class="line" style="--x:22px;--w:40px;--c:#8f7bff"></div>
+        <div class="line" style="--x:14px;--w:58px;--c:#5fd8ff"></div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="logo">
+      <div class="abs logo-box">B</div>
+      <a class="abs logo-text" href="#home">Bora.</a>
+      <a class="abs btn btn-grad cv" href="cv.pdf" download><i class="fa-solid fa-download"></i>Download CV</a>
+    </div>
+
+    <nav>
+      <a class="active" href="#home" style="left:321px">Home</a>
+      <a href="#about" style="left:401px">About</a>
+      <a href="#skills" style="left:477px">Skills</a>
+      <a href="#experience" style="left:548px">Experience</a>
+      <a href="#projects" style="left:656px">Projects</a>
+      <a href="#contact" style="left:745px">Contact</a>
+    </nav>
+
+    <button class="abs theme" id="theme" aria-label="Toggle dark mode"><i class="fa-regular fa-sun"></i></button>
+
+    <!-- Left content -->
+    <div class="abs badge"><span class="dot"></span>Available for new opportunities</div>
+    <p class="abs hello">HELLO, I'M</p>
+    <h1 class="abs">Bora <span>Chork</span></h1>
+
+    <div class="role-row">
+      <svg class="abs star" width="24" height="24" viewBox="0 0 24 24" fill="#8b3cf7" stroke="#8b3cf7" stroke-width="2" stroke-linejoin="round">
+        <path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.7l-6.2 3.6 1.4-7.1L2 9.4l7-.8z"/>
+      </svg>
+      <p class="abs role">Full-Stack Developer</p>
+    </div>
+
+    <h2 class="abs">Building Digital Experiences <br>That Make an Impact.</h2>
+    <p class="abs desc">I create modern, responsive, and user-friendly web applications <br>by combining creativity, technology, and clean code.</p>
+
+    <div class="actions">
+      <a class="abs btn btn-grad explore" href="#projects">Explore My Work <i class="fa-solid fa-arrow-right"></i></a>
+      <a class="abs btn btn-soft connect" href="#contact">Let's Connect</a>
+    </div>
+
+    <span class="abs tag">Laravel</span>
+    <div class="socials">
+      <!-- Put your own profile links here -->
+      <a class="abs social" href="https://github.com/" style="left:80px" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a class="abs social" href="https://linkedin.com/" style="left:145px;color:#0a76b8" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+    </div>
+
+    <div class="abs scroll">SCROLL<i></i></div>
+  </div>
+</main>
+
+<script>
+  // Scale the design to fit any desktop screen
+  function fit(){
+    const s = Math.min(innerWidth / 1376, Math.max(innerHeight, 480) / 768);
+    document.documentElement.style.setProperty('--s', s);
+  }
+  addEventListener('resize', fit);
+  fit();
+
+  // Dark / light mode
+  const btn = document.getElementById('theme');
+  btn.addEventListener('click', () => {
+    const dark = document.body.classList.toggle('dark');
+    btn.innerHTML = `<i class="fa-${dark ? 'solid fa-moon' : 'regular fa-sun'}"></i>`;
+  });
+</script>
+</body>
+</html>

@@ -174,6 +174,573 @@
   }
 }
 
+/* ==========================================================================
+   Home hero — painted lavender/sky stage with portrait cut-out
+   ========================================================================== */
+
+.hd-nav-active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #7c3cf5 0%, #3b82f6 50%, #0ccff0 100%);
+}
+
+.hd-hero {
+  --hd-navy: #0e1646;
+  --hd-text: #3b4266;
+  --hd-pill: #e4e6f2;
+  --hd-page: #f9f8fe;
+  --hd-grad: linear-gradient(90deg, #7c3cf5 0%, #3b82f6 50%, #0ccff0 100%);
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--hd-navy);
+  font-family: 'Nunito', 'Sora', system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 30% 45% at 52% 78%, rgba(190, 150, 255, 0.55), transparent 100%),
+    radial-gradient(ellipse 55% 85% at 82% 42%, rgba(120, 165, 255, 0.75), transparent 100%),
+    radial-gradient(ellipse 40% 55% at 100% 0%, rgba(130, 200, 255, 0.8), transparent 100%),
+    radial-gradient(ellipse 35% 50% at 60% 55%, rgba(200, 170, 255, 0.5), transparent 100%),
+    var(--hd-page);
+  transition: background-color 300ms ease;
+}
+
+.dark .hd-hero {
+  --hd-navy: #f1f3ff;
+  --hd-text: #bcc2e6;
+  --hd-pill: #222a52;
+  --hd-page: #0b0f26;
+  background:
+    radial-gradient(ellipse 30% 45% at 52% 78%, rgba(90, 60, 190, 0.45), transparent 100%),
+    radial-gradient(ellipse 55% 85% at 82% 42%, rgba(40, 80, 200, 0.55), transparent 100%),
+    radial-gradient(ellipse 40% 55% at 100% 0%, rgba(20, 110, 180, 0.55), transparent 100%),
+    radial-gradient(ellipse 35% 50% at 60% 55%, rgba(110, 70, 210, 0.35), transparent 100%),
+    var(--hd-page);
+}
+
+/* Design canvas: same size as the portrait artwork, scaled to fit the screen */
+.hd-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1376px;
+  height: 768px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+}
+
+.hd-abs {
+  position: absolute;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.hd-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 1376px;
+  height: 768px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Right-side artwork ---------- */
+.hd-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hd-art svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.hd-cube {
+  position: absolute;
+  border-radius: 22%;
+  background: rgba(110, 150, 235, 0.28);
+  filter: blur(1px);
+  animation: hd-float 7s ease-in-out infinite;
+}
+
+.hd-cube.hd-cyan {
+  background: rgba(70, 220, 255, 0.55);
+}
+
+.hd-spark {
+  position: absolute;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 6px #fff);
+  animation: hd-twinkle 2.6s ease-in-out infinite;
+}
+
+.hd-tile {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(150, 140, 255, 0.45);
+  border-radius: 19px;
+  color: #e9e6ff;
+  background: linear-gradient(145deg, #26245c, #121338 70%);
+  box-shadow: 0 14px 30px rgba(50, 40, 140, 0.35),
+    inset 0 0 14px rgba(120, 100, 255, 0.25);
+  rotate: var(--hd-r);
+  animation: hd-float 5s ease-in-out infinite;
+}
+
+.hd-t-react {
+  left: 708px;
+  top: 215px;
+  width: 102px;
+  height: 97px;
+  --hd-r: -12deg;
+  color: #45dcf5;
+}
+
+.hd-t-git {
+  left: 1015px;
+  top: 123px;
+  width: 100px;
+  height: 96px;
+  --hd-r: 9deg;
+  animation-delay: -1.5s;
+}
+
+.hd-t-code {
+  left: 1203px;
+  top: 251px;
+  width: 101px;
+  height: 96px;
+  --hd-r: 10deg;
+  animation-delay: -3s;
+}
+
+.hd-t-react svg {
+  width: 70px;
+  height: 70px;
+}
+
+.hd-t-git svg {
+  width: 62px;
+  height: 62px;
+}
+
+.hd-t-code svg {
+  width: 48px;
+  height: 48px;
+}
+
+.hd-window {
+  position: absolute;
+  left: 670px;
+  top: 420px;
+  width: 124px;
+  height: 99px;
+  overflow: hidden;
+  border: 1.5px solid rgba(170, 160, 255, 0.6);
+  border-radius: 9px;
+  background: #1b1a48;
+  box-shadow: 0 14px 30px rgba(60, 40, 150, 0.35);
+  rotate: -9deg;
+  animation: hd-float 6s ease-in-out -2s infinite;
+}
+
+.hd-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 19px;
+  padding-left: 8px;
+  background: linear-gradient(90deg, #5a4aa8, #8fa6e8);
+}
+
+.hd-bar b {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff6b81;
+}
+
+.hd-bar b:nth-child(2) {
+  background: #ffd166;
+}
+
+.hd-bar b:nth-child(3) {
+  background: #4be3c1;
+}
+
+.hd-line {
+  width: var(--w);
+  height: 3px;
+  margin-top: 6px;
+  margin-left: var(--x);
+  border-radius: 3px;
+  background: var(--c);
+}
+
+/* ---------- Left content ---------- */
+.hd-badge {
+  left: 76px;
+  top: 123px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 248px;
+  height: 34px;
+  padding-left: 13px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, rgba(185, 235, 225, 0.45), rgba(205, 205, 235, 0.5));
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dark .hd-badge {
+  background: linear-gradient(90deg, rgba(42, 96, 102, 0.45), rgba(80, 84, 130, 0.5));
+}
+
+.hd-dot {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #10c981;
+  animation: hd-pulse 2s infinite;
+}
+
+.hd-hello {
+  left: 76px;
+  top: 188px;
+  color: #2589c9;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+  letter-spacing: 5.2px;
+}
+
+.dark .hd-hello {
+  color: #6cc4ff;
+}
+
+.hd-hero h1 {
+  left: 72px;
+  top: 209px;
+  color: var(--hd-navy);
+  font-family: 'Nunito', 'Sora', system-ui, sans-serif;
+  font-size: 88.5px;
+  font-weight: 900;
+  line-height: 106px;
+  letter-spacing: -0.4px;
+}
+
+.hd-hero h1 span {
+  color: transparent;
+  background: linear-gradient(90deg, #8b3cf7 0%, #3b82f6 50%, #0cd3ee 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hd-star {
+  left: 76px;
+  top: 329px;
+}
+
+.hd-role {
+  left: 111px;
+  top: 326px;
+  color: var(--hd-navy);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 30px;
+}
+
+.hd-hero h2 {
+  left: 76px;
+  top: 380px;
+  color: var(--hd-navy);
+  font-family: 'Nunito', 'Sora', system-ui, sans-serif;
+  font-size: 32.1px;
+  font-weight: 800;
+  line-height: 38px;
+  letter-spacing: normal;
+}
+
+.hd-desc {
+  left: 76px;
+  top: 471px;
+  color: var(--hd-text);
+  font-size: 18.6px;
+  font-weight: 400;
+  line-height: 25px;
+}
+
+/* ---------- Buttons ---------- */
+.hd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hd-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(90, 90, 230, 0.28);
+}
+
+.hd-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hd-btn-grad {
+  color: #fff;
+  background: var(--hd-grad);
+}
+
+.hd-btn-soft {
+  color: var(--hd-navy);
+  background: var(--hd-pill);
+}
+
+.hd-explore {
+  left: 76px;
+  top: 550px;
+  width: 204px;
+  height: 51px;
+}
+
+.hd-connect {
+  left: 299px;
+  top: 550px;
+  width: 165px;
+  height: 51px;
+}
+
+/* ---------- Tag, socials, scroll ---------- */
+.hd-tag {
+  left: 63px;
+  top: 622px;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 31px;
+  border-radius: 20px;
+  color: var(--hd-navy);
+  background: var(--hd-pill);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.hd-social {
+  top: 653px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--hd-navy);
+  background: var(--hd-pill);
+  font-size: 27px;
+  transition: transform 0.2s;
+}
+
+.hd-social:first-child {
+  left: 80px;
+}
+
+.hd-social:nth-child(2) {
+  left: 145px;
+}
+
+.hd-social:hover {
+  transform: translateY(-4px);
+}
+
+.hd-social svg {
+  width: 27px;
+  height: 27px;
+}
+
+.hd-scroll {
+  left: 638px;
+  top: 698px;
+  width: 100px;
+  height: 70px;
+  color: var(--hd-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 2.5px;
+  text-align: center;
+}
+
+.hd-scroll i {
+  position: absolute;
+  left: 45px;
+  top: 25px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1f4f8f;
+  animation: hd-bob 1.8s ease-in-out infinite;
+}
+
+.hd-scroll::after {
+  content: '';
+  position: absolute;
+  left: 49px;
+  top: 45px;
+  width: 1.5px;
+  height: 25px;
+  background: #5a6791;
+}
+
+/* ---------- Animations ---------- */
+@keyframes hd-float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes hd-twinkle {
+  50% {
+    opacity: 0.35;
+    scale: 0.7;
+  }
+}
+
+@keyframes hd-bob {
+  50% {
+    translate: 0 8px;
+  }
+}
+
+@keyframes hd-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 201, 129, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(16, 201, 129, 0);
+  }
+}
+
+/* ---------- Phone / small tablet ---------- */
+@media (max-width: 800px) {
+  .hd-hero {
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .hd-stage {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    height: auto;
+    padding: 112px 22px 56px;
+    transform: none;
+  }
+
+  .hd-abs {
+    position: static;
+    white-space: normal;
+  }
+
+  .hd-art,
+  .hd-portrait,
+  .hd-scroll {
+    display: none;
+  }
+
+  .hd-badge {
+    display: flex;
+    width: auto;
+    margin-bottom: 28px;
+  }
+
+  .hd-hero h1 {
+    margin-bottom: 8px;
+    font-size: clamp(44px, 14vw, 80px);
+    line-height: 1.15;
+  }
+
+  .hd-role-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .hd-star,
+  .hd-role {
+    position: static;
+  }
+
+  .hd-hero h2 {
+    margin-bottom: 14px;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .hd-hero h2 br,
+  .hd-desc br {
+    display: none;
+  }
+
+  .hd-desc {
+    margin-bottom: 28px;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .hd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .hd-explore,
+  .hd-connect {
+    position: static;
+    width: auto;
+    height: 51px;
+    padding: 0 24px;
+  }
+
+  .hd-tag {
+    display: grid;
+    width: auto;
+    height: auto;
+    margin-bottom: 8px;
+    padding: 7px 20px;
+  }
+
+  .hd-socials {
+    display: flex;
+    gap: 14px;
+  }
+
+  .hd-social {
+    position: static;
+    display: grid;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

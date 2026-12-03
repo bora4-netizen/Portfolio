@@ -12,7 +12,7 @@ export default function ThemeToggle({ className = '' }) {
       type="button"
       onClick={toggleTheme}
       aria-label={`Switch to ${next} mode`}
-      className={`group relative grid h-11 w-11 place-items-center rounded-full border border-hairline bg-ink/5 text-ink transition-all duration-300 hover:border-primary/50 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-base ${className}`}
+      className={`group relative grid h-11 w-11 place-items-center rounded-full bg-[#788cd2]/15 text-[#0e1646] transition-all duration-300 hover:bg-[#788cd2]/25 hover:text-[#6d4df6] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-base dark:text-[#f1f3ff] dark:hover:text-white ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
