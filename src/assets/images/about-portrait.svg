@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="600" viewBox="0 0 520 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="520" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111C2E"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="520" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(260 220) rotate(0) scale(280)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06B6D4" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F5C9A8"/>
+      <stop offset="1" stop-color="#E0A57E"/>
+    </linearGradient>
+  </defs>
+  <rect width="520" height="600" rx="28" fill="url(#bg)"/>
+  <rect width="520" height="600" rx="28" fill="url(#glow)"/>
+  <rect x="1" y="1" width="518" height="598" rx="27" stroke="url(#ring)" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- decorative grid -->
+  <g stroke="rgba(255,255,255,0.04)">
+    <line x1="0" y1="150" x2="520" y2="150"/>
+    <line x1="0" y1="300" x2="520" y2="300"/>
+    <line x1="0" y1="450" x2="520" y2="450"/>
+    <line x1="130" y1="0" x2="130" y2="600"/>
+    <line x1="260" y1="0" x2="260" y2="600"/>
+    <line x1="390" y1="0" x2="390" y2="600"/>
+  </g>
+  <!-- portrait -->
+  <circle cx="260" cy="250" r="150" fill="#0B1220" stroke="url(#ring)" stroke-width="2"/>
+  <path d="M150 470 C150 380 200 350 260 350 C320 350 370 380 370 470 Z" fill="#1B2740"/>
+  <rect x="232" y="312" width="56" height="60" rx="24" fill="url(#skin)"/>
+  <circle cx="260" cy="252" r="80" fill="url(#skin)"/>
+  <path d="M180 244 C180 180 224 160 260 160 C304 160 340 186 340 236 C340 236 326 214 302 212 C286 232 232 236 210 220 C198 228 188 236 180 244 Z" fill="#1F2430"/>
+  <circle cx="234" cy="256" r="6" fill="#1F2430"/>
+  <circle cx="286" cy="256" r="6" fill="#1F2430"/>
+  <path d="M240 288 Q260 304 280 288" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+  <!-- code badge -->
+  <rect x="60" y="470" width="150" height="44" rx="12" fill="#0B1220" stroke="url(#ring)" stroke-opacity="0.5"/>
+  <text x="80" y="499" font-family="monospace" font-size="16" fill="#8B5CF6">&lt;developer /&gt;</text>
+  <rect x="330" y="120" width="130" height="44" rx="12" fill="#0B1220" stroke="url(#ring)" stroke-opacity="0.5"/>
+  <text x="350" y="149" font-family="monospace" font-size="15" fill="#06B6D4">full-stack</text>
+</svg>

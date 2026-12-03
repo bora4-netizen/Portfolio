@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560" fill="none">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="560" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(280 280) rotate(0) scale(300)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#1B2740"/>
+      <stop offset="1" stop-color="#111C2E"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F5C9A8"/>
+      <stop offset="1" stop-color="#E0A57E"/>
+    </linearGradient>
+  </defs>
+  <circle cx="280" cy="280" r="300" fill="url(#glow)"/>
+  <circle cx="280" cy="280" r="230" stroke="url(#ring)" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 10"/>
+  <circle cx="280" cy="280" r="196" fill="#0B1220" stroke="url(#ring)" stroke-width="2"/>
+  <!-- shoulders -->
+  <path d="M120 470 C120 380 190 340 280 340 C370 340 440 380 440 470 Z" fill="url(#body)"/>
+  <!-- neck -->
+  <rect x="248" y="300" width="64" height="70" rx="26" fill="url(#skin)"/>
+  <!-- head -->
+  <circle cx="280" cy="232" r="92" fill="url(#skin)"/>
+  <!-- hair -->
+  <path d="M188 224 C188 150 240 128 280 128 C332 128 372 158 372 214 C372 214 356 190 330 188 C312 210 250 214 224 196 C210 206 196 214 188 224 Z" fill="#1F2430"/>
+  <!-- eyes -->
+  <circle cx="250" cy="236" r="7" fill="#1F2430"/>
+  <circle cx="310" cy="236" r="7" fill="#1F2430"/>
+  <!-- smile -->
+  <path d="M256 272 Q280 290 304 272" stroke="#B45309" stroke-width="5" stroke-linecap="round"/>
+  <!-- glasses accent -->
+  <rect x="228" y="222" width="44" height="30" rx="12" stroke="#8B5CF6" stroke-width="3" fill="none"/>
+  <rect x="288" y="222" width="44" height="30" rx="12" stroke="#8B5CF6" stroke-width="3" fill="none"/>
+  <line x1="272" y1="234" x2="288" y2="234" stroke="#8B5CF6" stroke-width="3"/>
+  <!-- floating chips -->
+  <rect x="36" y="150" width="86" height="86" rx="20" fill="#111C2E" stroke="url(#ring)" stroke-opacity="0.5"/>
+  <text x="57" y="205" font-family="monospace" font-size="30" fill="#61DAFB">⚛</text>
+  <rect x="438" y="360" width="86" height="86" rx="20" fill="#111C2E" stroke="url(#ring)" stroke-opacity="0.5"/>
+  <text x="462" y="415" font-family="monospace" font-size="26" fill="#8B5CF6">&lt;/&gt;</text>
+</svg>
