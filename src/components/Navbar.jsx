@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Eye } from 'lucide-react'
-import ThemeToggle from './ThemeToggle'
-import { useTheme } from '../hooks/useTheme'
 
 const links = [
   { label: 'Home', href: '#home' },
@@ -14,8 +12,6 @@ const links = [
 ]
 
 export default function Navbar() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
   const [active, setActive] = useState('home')
   const [open, setOpen] = useState(false)
   const [cvOpen, setCvOpen] = useState(false)
@@ -58,14 +54,14 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-3 font-['Nunito']`}
     >
-      <nav className="w-full max-w-6xl mx-auto flex items-center justify-between px-6 py-3 rounded-2xl bg-white/95 dark:bg-[#0b0f26]/85 backdrop-blur-md shadow-sm">
+      <nav className="w-full max-w-6xl mx-auto flex items-center justify-between px-6 py-3 rounded-2xl bg-[#0b0f26]/85 backdrop-blur-md shadow-sm">
         <a href="#home" className="flex shrink-0 items-center gap-3 lg:gap-[19px]">
           <img
             src="/profile.png"
             alt="Bora Chork logo"
             className="h-10 w-10 origin-right scale-[1.3] rounded-xl object-cover object-right shadow-sm lg:h-11 lg:w-11"
           />
-          <span className="text-xl font-extrabold text-[#0b0f26] dark:text-[#f1f3ff] lg:text-[23px]">
+          <span className="text-xl font-extrabold text-[#f1f3ff] lg:text-[23px]">
             Bora.
           </span>
         </a>
@@ -82,7 +78,7 @@ export default function Navbar() {
                       ? 'hd-nav-active font-extrabold'
                       : 'font-medium'
                   }`}
-                  style={{ color: isDark ? '#ffffff' : '#0b0f26' }}
+                  style={{ color: '#f1f3ff' }}
                 >
                   {link.label}
                 </a>
@@ -92,8 +88,6 @@ export default function Navbar() {
         </ul>
 
         <div className="ml-auto flex items-center gap-2.5 sm:gap-3">
-          <ThemeToggle />
-
           <button
             type="button"
             onClick={() => setCvOpen(true)}
@@ -112,7 +106,7 @@ export default function Navbar() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="grid h-11 w-11 place-items-center rounded-full bg-[#788cd2]/15 text-[#0e1646] transition-colors hover:bg-[#788cd2]/25 dark:text-[#f1f3ff] lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full bg-[#788cd2]/15 text-[#f1f3ff] transition-colors hover:bg-[#788cd2]/25 lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -128,7 +122,7 @@ export default function Navbar() {
             transition={{ duration: 0.25 }}
             className="absolute inset-x-4 top-[84px] origin-top lg:hidden"
           >
-            <div className="rounded-3xl border border-[#0e1646]/10 bg-[#f9f8fe]/95 p-4 shadow-[0_24px_60px_-24px_rgba(14,22,70,0.35)] backdrop-blur-xl dark:border-white/10 dark:bg-[#0b0f26]/95">
+            <div className="rounded-3xl border border-white/10 bg-[#0b0f26]/95 p-4 shadow-[0_24px_60px_-24px_rgba(14,22,70,0.35)] backdrop-blur-xl">
               <ul className="flex flex-col">
                 {links.map((link, index) => (
                   <motion.li
@@ -141,7 +135,7 @@ export default function Navbar() {
                       href={link.href}
                       onClick={() => setOpen(false)}
                       className="block rounded-xl px-4 py-3 text-base font-semibold transition-colors hover:bg-[#7c3cf5]/8"
-                      style={{ color: isDark ? '#ffffff' : '#0b0f26' }}
+                      style={{ color: '#f1f3ff' }}
                     >
                       {link.label}
                     </a>

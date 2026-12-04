@@ -190,7 +190,7 @@ export default function Contact() {
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
-                        className="mt-1.5 text-xs text-rose-500 dark:text-rose-400"
+                        className="mt-1.5 text-xs text-rose-500"
                       >
                         {errors.name}
                       </motion.p>
@@ -218,7 +218,7 @@ export default function Contact() {
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
-                        className="mt-1.5 text-xs text-rose-500 dark:text-rose-400"
+                        className="mt-1.5 text-xs text-rose-500"
                       >
                         {errors.email}
                       </motion.p>
@@ -247,7 +247,7 @@ export default function Contact() {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="mt-1.5 text-xs text-rose-500 dark:text-rose-400"
+                      className="mt-1.5 text-xs text-rose-500"
                     >
                       {errors.subject}
                     </motion.p>
@@ -275,7 +275,7 @@ export default function Contact() {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="mt-1.5 text-xs text-rose-500 dark:text-rose-400"
+                      className="mt-1.5 text-xs text-rose-500"
                     >
                       {errors.message}
                     </motion.p>
@@ -299,7 +299,7 @@ export default function Contact() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-600 dark:text-emerald-300"
+                    className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-600"
                   >
                     <CheckCircle2 className="h-5 w-5" />
                     Thanks! Your message has been sent. I&apos;ll be in touch soon.

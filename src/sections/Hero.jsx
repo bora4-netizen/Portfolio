@@ -2,10 +2,23 @@ import { useRef } from 'react'
 import {
   motion,
   useMotionValue,
+  useReducedMotion,
   useSpring,
+  useTime,
   useTransform,
 } from 'framer-motion'
-import { Github, Linkedin, ArrowRight, Star, Atom, Code } from 'lucide-react'
+import {
+  Github,
+  Linkedin,
+  ArrowRight,
+  Star,
+  Atom,
+  Code,
+  Database,
+  Terminal,
+  Server,
+  Cloud,
+} from 'lucide-react'
 import Button from '../components/Button'
 import { fadeUp, staggerContainer } from '../lib/animations'
 
@@ -195,21 +208,29 @@ export default function Hero() {
   )
 }
 
-const sparks = [
-  [836, 163, 16], [856, 316, 11], [713, 376, 9], [845, 572, 15],
-  [1194, 178, 12], [1221, 214, 9], [1184, 367, 13], [1099, 591, 8],
+/* ---------- orbit settings (change these to adjust the animation) ---------- */
+
+const CENTER = { x: 1015, y: 440 } // center of the orb
+
+const MAIN_ORBIT = { rx: 320, ry: 270, seconds: 28, direction: 1 } // icons
+const SPARK_ORBIT = { rx: 355, ry: 305, seconds: 40, direction: -1 } // sparks
+const CUBE_ORBIT = { rx: 295, ry: 245, seconds: 20, direction: -1 } // cubes
+
+// items are spaced evenly on the main orbit, in this order
+const orbitItems = [
+  { icon: Github, color: '#e9e6ff' },
+  { icon: Code, color: '#e9e6ff' },
+  { icon: Database, color: '#4be3c1' },
+  { icon: Cloud, color: '#5fd8ff' },
+  { icon: Server, color: '#ff9f7a' },
+  { window: true },
+  { icon: Terminal, color: '#ffd166' },
+  { icon: Atom, color: '#45dcf5' },
 ]
 
-const cubes = [
-  [946, 238, 26], [1054, 259, 12], [1027, 299, 26], [1112, 409, 27],
-  [834, 470, 13], [1167, 475, 17], [1085, 619, 17],
-]
+const sparkSizes = [16, 11, 9, 15, 12, 9, 13, 8, 14, 10]
 
-const tiles = [
-  { icon: Atom, x: 708, y: 215, r: -12, color: '#45dcf5', delay: 0 },
-  { icon: Github, x: 1015, y: 123, r: 9, color: '#e9e6ff', delay: 1.2 },
-  { icon: Code, x: 1203, y: 251, r: 10, color: '#e9e6ff', delay: 2.4 },
-]
+const cubeSizes = [26, 12, 20, 14, 24, 13, 17, 19, 11]
 
 const codeLines = [
   [14, 46, '#8f7bff'], [22, 70, '#ff7aa8'], [30, 52, '#5fd8ff'],
@@ -219,12 +240,50 @@ const codeLines = [
 const ringA = 'M1354 405C1340 500 1060 600 860 580C720 565 590 500 598 421'
 const ringB = 'M655 592C660 665 800 692 945 686C1130 675 1310 590 1345 505'
 
-const float = (delay) => ({
-  animate: { y: [0, -10, 0] },
-  transition: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay },
-})
+// Moves its children around the orb. Children are drawn around point (0, 0)
+// and stay upright while they travel.
+function Orbiter({ time, orbit, index, total, children }) {
+  const angle = useTransform(time, (t) => {
+    const start = (index / total) * Math.PI * 2 - Math.PI / 2
+    const turn = (t / (orbit.seconds * 1000)) * Math.PI * 2
+    return start + turn * orbit.direction
+  })
+  const x = useTransform(angle, (a) => CENTER.x + orbit.rx * Math.cos(a))
+  const y = useTransform(angle, (a) => CENTER.y + orbit.ry * Math.sin(a))
+
+  return <motion.g style={{ x, y }}>{children}</motion.g>
+}
+
+function IconTile({ icon: Icon, color }) {
+  return (
+    <>
+      <rect x="-42" y="-40" width="84" height="80" rx="17" fill="url(#hero-tile)" stroke="#968cff" strokeOpacity=".5" strokeWidth="2" />
+      <Icon x={-26} y={-26} width={52} height={52} color={color} strokeWidth={1.8} />
+    </>
+  )
+}
+
+function CodeWindow() {
+  return (
+    <g transform="rotate(-9) translate(-62 -50)">
+      <rect width="124" height="99" rx="9" fill="#1b1a48" stroke="#aaa0ff" strokeOpacity=".6" strokeWidth="1.5" />
+      <path d="M0 19V9Q0 0 9 0H115Q124 0 124 9V19Z" fill="#7473c4" />
+      {['#ff6b81', '#ffd166', '#4be3c1'].map((c, i) => (
+        <circle key={c} cx={10 + i * 9} cy="10" r="2.5" fill={c} />
+      ))}
+      {codeLines.map(([x, w, c], i) => (
+        <rect key={i} x={x} y={29 + i * 10} width={w} height="3" rx="1.5" fill={c} />
+      ))}
+    </g>
+  )
+}
 
 function HeroArt({ className = '' }) {
+  const elapsed = useTime()
+  const reduceMotion = useReducedMotion()
+  // stop the orbit for visitors who turned on "reduce motion"
+  const time = useTransform(elapsed, (t) => (reduceMotion ? 0 : t))
+
   return (
     <svg
       viewBox="585 105 790 610"
@@ -266,8 +325,8 @@ function HeroArt({ className = '' }) {
           <path d="M748 440 A267 267 0 0 0 1282 440 L1282 30 L748 30 Z" />
         </clipPath>
         <linearGradient id="hero-profile-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.72" stopColor="#fff" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0.08" />
+          <stop offset="0.9" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.5" />
         </linearGradient>
         <mask id="hero-profile-mask" maskUnits="userSpaceOnUse" x="700" y="20" width="630" height="720">
           <rect x="700" y="20" width="630" height="720" fill="url(#hero-profile-fade)" />
@@ -288,25 +347,46 @@ function HeroArt({ className = '' }) {
         <circle cx="1015" cy="440" r="267" fill="none" stroke="#eee8ff" strokeWidth="2.5" opacity=".85" />
       </g>
 
-      {/* decorative cubes behind the portrait */}
-      {cubes.map(([x, y, s]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width={s} height={s} rx={s / 4} fill="#46dcff" opacity=".55" />
+      {/* orbiting cubes */}
+      {cubeSizes.map((s, i) => (
+        <Orbiter key={i} time={time} orbit={CUBE_ORBIT} index={i} total={cubeSizes.length}>
+          <rect x={-s / 2} y={-s / 2} width={s} height={s} rx={s / 4} fill="#46dcff" opacity=".55" />
+        </Orbiter>
       ))}
 
-      {/* profile image centered inside the orb, behind rings & icons */}
+      {/* orbiting sparks */}
+      {sparkSizes.map((s, i) => (
+        <Orbiter key={i} time={time} orbit={SPARK_ORBIT} index={i} total={sparkSizes.length}>
+          <motion.path
+            d={`M0 ${-s}Q0 0 ${s} 0Q0 0 0 ${s}Q0 0 ${-s} 0Q0 0 0 ${-s}Z`}
+            fill="#fff"
+            animate={{ opacity: [1, 0.3, 1] }}
+            transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.3 }}
+          />
+        </Orbiter>
+      ))}
+
+      {/* orbiting icons and code window */}
+      {orbitItems.map((item, i) => (
+        <Orbiter key={i} time={time} orbit={MAIN_ORBIT} index={i} total={orbitItems.length}>
+          {item.window ? <CodeWindow /> : <IconTile icon={item.icon} color={item.color} />}
+        </Orbiter>
+      ))}
+
+      {/* profile image centered inside the orb, in front of the orbiting items */}
       <g clipPath="url(#hero-profile-clip)">
         <image
           href="/profile.png"
-          x="209"
-          y="90"
-          width="1120"
-          height="630"
+          x="4"
+          y="-32"
+          width="1366"
+          height="769"
           preserveAspectRatio="xMidYMid slice"
           mask="url(#hero-profile-mask)"
         />
       </g>
 
-      <ellipse cx="900" cy="640" rx="170" ry="100" fill="#9a62ff" opacity=".38" filter="url(#hero-b18)" />
+      <ellipse cx="900" cy="640" rx="170" ry="100" fill="#9a62ff" opacity=".2" filter="url(#hero-b18)" />
 
       {/* front half of the rings */}
       <g fill="none" stroke="url(#hero-ring)" strokeLinecap="round">
@@ -316,38 +396,6 @@ function HeroArt({ className = '' }) {
         <path d="M655 592C654 560 690 538 745 522" strokeWidth="3" opacity=".8" />
       </g>
 
-      {sparks.map(([x, y, s], i) => (
-        <motion.path
-          key={`${x}-${y}`}
-          d={`M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z`}
-          fill="#fff"
-          animate={{ opacity: [1, 0.3, 1] }}
-          transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.3 }}
-        />
-      ))}
-
-      {tiles.map(({ icon: Icon, x, y, r, color, delay }) => (
-        <motion.g key={x} {...float(delay)}>
-          <g transform={`rotate(${r} ${x + 50} ${y + 48})`}>
-            <rect x={x} y={y} width="100" height="96" rx="19" fill="url(#hero-tile)" stroke="#968cff" strokeOpacity=".5" strokeWidth="2" />
-            <Icon x={x + 18} y={y + 16} width={64} height={64} color={color} strokeWidth={1.8} />
-          </g>
-        </motion.g>
-      ))}
-
-      {/* code window */}
-      <motion.g {...float(0.6)}>
-        <g transform="translate(670 420) rotate(-9 62 50)">
-          <rect width="124" height="99" rx="9" fill="#1b1a48" stroke="#aaa0ff" strokeOpacity=".6" strokeWidth="1.5" />
-          <path d="M0 19V9Q0 0 9 0H115Q124 0 124 9V19Z" fill="#7473c4" />
-          {['#ff6b81', '#ffd166', '#4be3c1'].map((c, i) => (
-            <circle key={c} cx={10 + i * 9} cy="10" r="2.5" fill={c} />
-          ))}
-          {codeLines.map(([x, w, c], i) => (
-            <rect key={i} x={x} y={29 + i * 10} width={w} height="3" rx="1.5" fill={c} />
-          ))}
-        </g>
-      </motion.g>
     </svg>
   )
 }

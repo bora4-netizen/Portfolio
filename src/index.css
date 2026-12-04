@@ -4,25 +4,8 @@
 
 @layer base {
   :root {
-    color-scheme: light;
-    /* Light theme tokens (RGB channel triplets) */
-    --c-base: 255 255 255;
-    --c-surface: 248 250 252;
-    --c-card: 255 255 255;
-    --c-ink: 15 23 42;
-    --c-muted: 100 116 139;
-    --c-primary: 124 58 237;
-    --c-secondary: 8 145 178;
-    --c-hairline: 15 23 42;
-    --grid-line: 15 23 42;
-    --glass-bg: 255 255 255;
-    --scroll-thumb-a: 124 58 237;
-    --scroll-thumb-b: 8 145 178;
-  }
-
-  .dark {
     color-scheme: dark;
-    /* Dark theme tokens */
+    /* Dark theme tokens (RGB channel triplets) */
     --c-base: 8 11 20;
     --c-surface: 16 24 39;
     --c-card: 17 28 46;
@@ -210,18 +193,7 @@
   transition: background-color 300ms ease;
 }
 
-.dark .hd-hero {
-  --hd-navy: #f1f3ff;
-  --hd-text: #bcc2e6;
-  --hd-pill: #222a52;
-  --hd-page: #0b0f26;
-  background:
-    radial-gradient(ellipse 30% 45% at 52% 78%, rgba(90, 60, 190, 0.45), transparent 100%),
-    radial-gradient(ellipse 55% 85% at 82% 42%, rgba(40, 80, 200, 0.55), transparent 100%),
-    radial-gradient(ellipse 40% 55% at 100% 0%, rgba(20, 110, 180, 0.55), transparent 100%),
-    radial-gradient(ellipse 35% 50% at 60% 55%, rgba(110, 70, 210, 0.35), transparent 100%),
-    var(--hd-page);
-}
+
 
 /* Design canvas: same size as the portrait artwork, scaled to fit the screen */
 .hd-stage {
@@ -404,9 +376,7 @@
   font-weight: 500;
 }
 
-.dark .hd-badge {
-  background: linear-gradient(90deg, rgba(42, 96, 102, 0.45), rgba(80, 84, 130, 0.5));
-}
+
 
 .hd-dot {
   width: 12px;
@@ -427,9 +397,7 @@
   letter-spacing: 5.2px;
 }
 
-.dark .hd-hello {
-  color: #6cc4ff;
-}
+
 
 .hd-hero h1 {
   left: 72px;
