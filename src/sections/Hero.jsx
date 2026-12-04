@@ -263,14 +263,14 @@ function HeroArt({ className = '' }) {
           <feGaussianBlur stdDeviation="18" />
         </filter>
         <clipPath id="hero-profile-clip">
-          <circle cx="1015" cy="440" r="267" />
+          <path d="M748 440 A267 267 0 0 0 1282 440 L1282 80 L748 80 Z" />
         </clipPath>
         <linearGradient id="hero-profile-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.68" stopColor="#fff" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0.1" />
+          <stop offset="0.72" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.08" />
         </linearGradient>
-        <mask id="hero-profile-mask" maskUnits="userSpaceOnUse" x="700" y="150" width="630" height="580">
-          <circle cx="1015" cy="440" r="267" fill="url(#hero-profile-fade)" />
+        <mask id="hero-profile-mask" maskUnits="userSpaceOnUse" x="700" y="80" width="630" height="660">
+          <rect x="700" y="80" width="630" height="660" fill="url(#hero-profile-fade)" />
         </mask>
       </defs>
 
@@ -292,10 +292,10 @@ function HeroArt({ className = '' }) {
       <g clipPath="url(#hero-profile-clip)">
         <image
           href="/profile.png"
-          x="748"
-          y="150"
-          width="534"
-          height="557"
+          x="260"
+          y="120"
+          width="1050"
+          height="590"
           preserveAspectRatio="xMidYMid slice"
           mask="url(#hero-profile-mask)"
         />
