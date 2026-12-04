@@ -20,11 +20,16 @@ export default function Footer() {
     <footer className="relative border-t border-hairline bg-surface">
       <div className="container-px py-12">
         <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
-          <div className="text-center md:text-left">
+          <div className="text-center md:text-left flex items-center gap-2.5 md:flex-col md:items-start md:gap-1">
+            <img
+              src="/profile.png"
+              alt="Bora Chork logo"
+              className="h-8 w-8 rounded-lg object-cover object-position-right md:h-10 md:w-10"
+            />
             <a href="#home" className="font-display text-xl font-bold">
               Bora<span className="gradient-text"> Chork</span>
             </a>
-            <p className="mt-1 text-sm text-muted">Full-Stack Developer</p>
+            <p className="mt-1 text-sm text-muted md:mt-0">Full-Stack Developer</p>
           </div>
 
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">

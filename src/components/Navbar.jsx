@@ -44,9 +44,11 @@ export default function Navbar() {
     >
       <nav className="w-full max-w-6xl mx-auto flex items-center justify-between px-6 py-3 rounded-2xl bg-white/95 dark:bg-[#0b0f26]/85 backdrop-blur-md shadow-sm">
         <a href="#home" className="flex shrink-0 items-center gap-3 lg:gap-[19px]">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-[linear-gradient(135deg,#8b3cf7,#2f8cf5_55%,#0cd3ee)] text-2xl font-black text-white shadow-[0_10px_24px_-10px_rgba(80,70,220,0.65)] lg:h-[46px] lg:w-[47px] lg:text-3xl">
-            B
-          </span>
+          <img
+            src="/profile.png"
+            alt="Bora Chork logo"
+            className="h-10 w-10 origin-right scale-[1.3] rounded-xl object-cover object-right shadow-sm lg:h-11 lg:w-11"
+          />
           <span className="text-xl font-extrabold text-[#0b0f26] dark:text-[#f1f3ff] lg:text-[23px]">
             Bora.
           </span>
