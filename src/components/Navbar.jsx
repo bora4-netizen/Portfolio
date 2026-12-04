@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Download } from 'lucide-react'
+import { Menu, X, Eye } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import { useTheme } from '../hooks/useTheme'
 
@@ -18,6 +18,7 @@ export default function Navbar() {
   const isDark = theme === 'dark'
   const [active, setActive] = useState('home')
   const [open, setOpen] = useState(false)
+  const [cvOpen, setCvOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => {
@@ -35,7 +36,22 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!cvOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setCvOpen(false)
+    }
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [cvOpen])
+
   return (
+    <>
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -78,17 +94,18 @@ export default function Navbar() {
         <div className="ml-auto flex items-center gap-2.5 sm:gap-3">
           <ThemeToggle />
 
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={() => setCvOpen(true)}
             className="hidden h-[41px] items-center gap-2 rounded-full px-6 text-[15px] font-bold text-white shadow-[0_10px_22px_rgba(90,90,230,0.28)] transition-transform hover:-translate-y-0.5 md:flex"
             style={{
               background:
                 'linear-gradient(90deg,#7c3cf5 0%,#3b82f6 50%,#0ccff0 100%)',
             }}
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            Download CV
-          </a>
+            <Eye className="h-4 w-4" aria-hidden="true" />
+            View CV
+          </button>
 
           <button
             type="button"
@@ -131,24 +148,66 @@ export default function Navbar() {
                   </motion.li>
                 ))}
                 <li className="mt-2 px-2">
-                  <a
-                    href="#contact"
-                    onClick={() => setOpen(false)}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false)
+                      setCvOpen(true)
+                    }}
                     className="flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-white shadow-[0_10px_22px_rgba(90,90,230,0.28)]"
                     style={{
                       background:
                         'linear-gradient(90deg,#7c3cf5 0%,#3b82f6 50%,#0ccff0 100%)',
                     }}
                   >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    Download CV
-                  </a>
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                    View CV
+                  </button>
                 </li>
               </ul>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
     </motion.header>
+      <AnimatePresence>
+        {cvOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-2 backdrop-blur-sm sm:p-4"
+            onClick={() => setCvOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.98 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-hairline bg-card shadow-soft sm:h-[85vh] sm:rounded-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between border-b border-hairline px-4 py-3 sm:px-6">
+                <h2 className="text-sm font-semibold text-ink sm:text-base">CV</h2>
+                <button
+                  type="button"
+                  aria-label="Close CV"
+                  onClick={() => setCvOpen(false)}
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink/5 text-ink transition-colors hover:bg-ink/10"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <iframe
+                src="/CV.pdf"
+                title="Bora Chork CV"
+                className="min-h-0 w-full flex-1 bg-white"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }
