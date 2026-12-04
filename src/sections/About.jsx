@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import { Code2, FolderGit2, Cpu } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
-import aboutPortrait from '../assets/images/about-portrait.svg'
 import { fadeUp, viewportOnce } from '../lib/animations'
 
 const stats = [
@@ -40,13 +39,13 @@ export default function About() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto w-full max-w-sm"
           >
-            <div className="absolute -left-6 -top-6 h-24 w-24 rounded-2xl bg-secondary/20 blur-2xl" />
-            <div className="absolute -bottom-6 -right-6 h-28 w-28 rounded-2xl bg-primary/20 blur-2xl" />
-            <div className="card-surface relative overflow-hidden p-2">
+            <div className="absolute -left-6 -top-6 h-24 w-24 rounded-full bg-secondary/20 blur-2xl" />
+            <div className="absolute -bottom-6 -right-6 h-28 w-28 rounded-full bg-primary/20 blur-2xl" />
+            <div className="card-surface relative overflow-hidden rounded-full p-2">
               <img
-                src={aboutPortrait}
-                alt="Portrait illustration of Bora Chork"
-                className="w-full rounded-xl"
+                src="/profile.png"
+                alt="Portrait of Bora Chork"
+                className="aspect-square w-full rounded-full object-cover"
               />
             </div>
           </motion.div>

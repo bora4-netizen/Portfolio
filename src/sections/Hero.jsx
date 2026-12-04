@@ -262,6 +262,16 @@ function HeroArt({ className = '' }) {
         <filter id="hero-b18" x="-40%" y="-40%" width="180%" height="180%">
           <feGaussianBlur stdDeviation="18" />
         </filter>
+        <clipPath id="hero-profile-clip">
+          <circle cx="1015" cy="440" r="267" />
+        </clipPath>
+        <linearGradient id="hero-profile-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.68" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.1" />
+        </linearGradient>
+        <mask id="hero-profile-mask" maskUnits="userSpaceOnUse" x="700" y="150" width="630" height="580">
+          <circle cx="1015" cy="440" r="267" fill="url(#hero-profile-fade)" />
+        </mask>
       </defs>
 
       {/* back half of the rings */}
@@ -277,6 +287,20 @@ function HeroArt({ className = '' }) {
         <circle cx="1015" cy="440" r="250" fill="none" stroke="#9a6cff" strokeWidth="30" opacity=".5" filter="url(#hero-b18)" />
         <circle cx="1015" cy="440" r="267" fill="none" stroke="#eee8ff" strokeWidth="2.5" opacity=".85" />
       </g>
+
+      {/* profile image centered inside the orb, behind rings & icons */}
+      <g clipPath="url(#hero-profile-clip)">
+        <image
+          href="/profile.png"
+          x="748"
+          y="150"
+          width="534"
+          height="557"
+          preserveAspectRatio="xMidYMid slice"
+          mask="url(#hero-profile-mask)"
+        />
+      </g>
+
       <ellipse cx="900" cy="640" rx="170" ry="100" fill="#9a62ff" opacity=".38" filter="url(#hero-b18)" />
 
       {/* front half of the rings */}
