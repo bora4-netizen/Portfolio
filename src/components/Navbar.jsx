@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Download } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
+import { useTheme } from '../hooks/useTheme'
 
 const links = [
   { label: 'Home', href: '#home' },
@@ -13,14 +14,13 @@ const links = [
 ]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
   const [active, setActive] = useState('home')
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24)
-
       const marker = window.scrollY + window.innerHeight * 0.4
       let current = 'home'
       for (const link of links) {
@@ -40,18 +40,14 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 font-['Nunito'] transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-[#0e1646]/10 bg-[#f9f8fe]/80 shadow-[0_18px_50px_-32px_rgba(14,22,70,0.55)] backdrop-blur-xl dark:border-white/10 dark:bg-[#0b0f26]/80'
-          : 'border-b border-transparent bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-3 font-['Nunito']`}
     >
-      <nav className="flex h-[74px] w-full items-center px-5 sm:px-8 lg:h-[94px] lg:px-[5.95vw]">
+      <nav className="w-full max-w-6xl mx-auto flex items-center justify-between px-6 py-3 rounded-2xl bg-white/95 dark:bg-[#0b0f26]/85 backdrop-blur-md shadow-sm">
         <a href="#home" className="flex shrink-0 items-center gap-3 lg:gap-[19px]">
           <span className="grid h-11 w-11 place-items-center rounded-xl bg-[linear-gradient(135deg,#8b3cf7,#2f8cf5_55%,#0cd3ee)] text-2xl font-black text-white shadow-[0_10px_24px_-10px_rgba(80,70,220,0.65)] lg:h-[46px] lg:w-[47px] lg:text-3xl">
             B
           </span>
-          <span className="text-xl font-extrabold text-[#0e1646] dark:text-[#f1f3ff] lg:text-[23px]">
+          <span className="text-xl font-extrabold text-[#0b0f26] dark:text-[#f1f3ff] lg:text-[23px]">
             Bora.
           </span>
         </a>
@@ -65,9 +61,10 @@ export default function Navbar() {
                   href={link.href}
                   className={`relative inline-block px-1 py-2 text-[15px] transition-colors lg:text-base ${
                     isActive
-                      ? 'hd-nav-active font-extrabold text-[#0e1646] dark:text-white'
-                      : 'font-medium text-[#3b4266] hover:text-[#6d4df6] dark:text-[#bcc2e6] dark:hover:text-white'
+                      ? 'hd-nav-active font-extrabold'
+                      : 'font-medium'
                   }`}
+                  style={{ color: isDark ? '#ffffff' : '#0b0f26' }}
                 >
                   {link.label}
                 </a>
@@ -124,7 +121,8 @@ export default function Navbar() {
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="block rounded-xl px-4 py-3 text-base font-semibold text-[#0e1646] transition-colors hover:bg-[#7c3cf5]/8 hover:text-[#6d4df6] dark:text-[#f1f3ff]"
+                      className="block rounded-xl px-4 py-3 text-base font-semibold transition-colors hover:bg-[#7c3cf5]/8"
+                      style={{ color: isDark ? '#ffffff' : '#0b0f26' }}
                     >
                       {link.label}
                     </a>

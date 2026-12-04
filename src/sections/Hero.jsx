@@ -263,14 +263,14 @@ function HeroArt({ className = '' }) {
           <feGaussianBlur stdDeviation="18" />
         </filter>
         <clipPath id="hero-profile-clip">
-          <path d="M748 440 A267 267 0 0 0 1282 440 L1282 80 L748 80 Z" />
+          <path d="M748 440 A267 267 0 0 0 1282 440 L1282 30 L748 30 Z" />
         </clipPath>
         <linearGradient id="hero-profile-fade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0.72" stopColor="#fff" />
           <stop offset="1" stopColor="#fff" stopOpacity="0.08" />
         </linearGradient>
-        <mask id="hero-profile-mask" maskUnits="userSpaceOnUse" x="700" y="80" width="630" height="660">
-          <rect x="700" y="80" width="630" height="660" fill="url(#hero-profile-fade)" />
+        <mask id="hero-profile-mask" maskUnits="userSpaceOnUse" x="700" y="20" width="630" height="720">
+          <rect x="700" y="20" width="630" height="720" fill="url(#hero-profile-fade)" />
         </mask>
       </defs>
 
@@ -288,14 +288,19 @@ function HeroArt({ className = '' }) {
         <circle cx="1015" cy="440" r="267" fill="none" stroke="#eee8ff" strokeWidth="2.5" opacity=".85" />
       </g>
 
+      {/* decorative cubes behind the portrait */}
+      {cubes.map(([x, y, s]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width={s} height={s} rx={s / 4} fill="#46dcff" opacity=".55" />
+      ))}
+
       {/* profile image centered inside the orb, behind rings & icons */}
       <g clipPath="url(#hero-profile-clip)">
         <image
           href="/profile.png"
-          x="260"
-          y="120"
-          width="1050"
-          height="590"
+          x="209"
+          y="90"
+          width="1120"
+          height="630"
           preserveAspectRatio="xMidYMid slice"
           mask="url(#hero-profile-mask)"
         />
@@ -310,10 +315,6 @@ function HeroArt({ className = '' }) {
         <path d={ringB} strokeWidth="4.5" />
         <path d="M655 592C654 560 690 538 745 522" strokeWidth="3" opacity=".8" />
       </g>
-
-      {cubes.map(([x, y, s]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width={s} height={s} rx={s / 4} fill="#46dcff" opacity=".55" />
-      ))}
 
       {sparks.map(([x, y, s], i) => (
         <motion.path

@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
-import { Code2, FolderGit2, Cpu, Layers, Rocket } from 'lucide-react'
-import SectionTitle from '../components/SectionTitle'
+import { Code2, LayoutGrid, GraduationCap, Rocket, User } from 'lucide-react'
 import { fadeUp, viewportOnce } from '../lib/animations'
 
 const stats = [
@@ -9,23 +8,64 @@ const stats = [
     value: '3+',
     label: 'Development Experience',
     sub: 'Years building for the web',
-    color: 'text-secondary',
+    iconBg: 'from-[#8b5cf6] to-[#4f46e5]',
+    bar: 'from-[#4f46e5] to-[#8b5cf6]',
   },
   {
-    icon: FolderGit2,
+    icon: LayoutGrid,
     value: '19+',
     label: 'Projects Completed',
     sub: 'Across web & automation',
-    color: 'text-primary',
+    iconBg: 'from-[#60a5fa] to-[#2563eb]',
+    bar: 'from-[#2563eb] to-[#0ea5e9]',
   },
   {
-    icon: Cpu,
+    icon: GraduationCap,
     value: '18+',
     label: 'Technologies Learned',
     sub: 'Always expanding the stack',
-    color: 'text-secondary',
+    iconBg: 'from-[#e879f9] to-[#a855f7]',
+    bar: 'from-[#d946ef] to-[#a855f7]',
   },
 ]
+
+const dots =
+  'pointer-events-none absolute bg-[radial-gradient(circle,rgba(124,93,250,0.35)_2px,transparent_2.5px)] [background-size:16px_16px]'
+
+const badge =
+  'absolute z-30 grid place-items-center rounded-2xl border border-white bg-white/90 shadow-[0_16px_32px_-12px_rgba(79,70,229,0.35)] dark:border-white/10 dark:bg-[#0b0f26]/90'
+
+// Half of the orbit ring. "back" sits behind the portrait, "front" sits above it.
+function Orbit({ half }) {
+  const isFront = half === 'front'
+
+  return (
+    <svg
+      viewBox="0 0 380 380"
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 h-full w-full overflow-visible ${
+        isFront ? 'z-20' : 'z-0'
+      }`}
+    >
+      <defs>
+        <linearGradient id={`orbit-${half}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#6d5dfc" />
+          <stop offset="50%" stopColor="#c4b5fd" />
+          <stop offset="100%" stopColor="#60a5fa" />
+        </linearGradient>
+      </defs>
+      <g transform="rotate(-3 188 222)">
+        <path
+          d={`M 3 222 A 185 62 0 0 ${isFront ? 0 : 1} 373 222`}
+          fill="none"
+          stroke={`url(#orbit-${half})`}
+          strokeWidth="2.5"
+        />
+        {isFront && <circle cx="352" cy="245" r="4.5" fill="#3b82f6" />}
+      </g>
+    </svg>
+  )
+}
 
 export default function About() {
   return (
@@ -35,80 +75,92 @@ export default function About() {
       <div className="pointer-events-none absolute bottom-0 left-0 translate-x-1/6 translate-y-1/5 w-[480px] h-[480px] rounded-full bg-blue-200/45 blur-[100px] dark:hidden" />
       <div className="pointer-events-none absolute top-0 right-0 -translate-x-1/6 translate-y-1/6 w-[520px] h-[520px] rounded-full bg-cyan-200/45 blur-[100px] dark:hidden" />
 
-      <div className="container-px">
+      <div className="container-px relative z-10">
         <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr]">
-          {/* left visual */}
+          {/* left visual: all positions use a 380 x 380 grid so it scales together */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={viewportOnce}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto w-full max-w-sm"
+            className="relative mx-auto aspect-square w-full max-w-[480px]"
           >
-            {/* dot-matrix grids near top-right and bottom-left of the portrait frame */}
-            <div
-              className="pointer-events-none absolute top-12 right-12 z-0 w-20 h-20 bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%_25%,rgba(15,23,42,0.06)_25%_50%,transparent_50%_75%,rgba(15,23,42,0.06)_75%_100%)] dark:bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%_25%,rgba(255,255,255,0.08)_25%_50%,transparent_50%_75%,rgba(255,255,255,0.08)_100%)] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,black_60%,transparent_100%)]"
-            />
-            <div
-              className="pointer-events-none absolute -bottom-12 left-12 z-0 w-20 h-20 bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%_25%,rgba(15,23,42,0.06)_25%_50%,transparent_50%_75%,rgba(15,23,42,0.06)_75%_100%)] dark:bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%_25%,rgba(255,255,255,0.08)_25%_50%,transparent_50%_75%,rgba(255,255,255,0.08)_100%)] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,black_60%,transparent_100%)]"
-            />
+            {/* dot grids */}
+            <div className={`${dots} left-[76%] top-[2%] h-[21%] w-[18%]`} />
+            <div className={`${dots} left-[68%] top-[103%] h-[13%] w-[22%]`} />
 
-            {/* soft circular orbit line around the card */}
-            <div
-              className="pointer-events-none absolute inset-0 z-0 rounded-[34px] border border-[#7c5dfa]/25 dark:border-primary/20 shadow-[0_0_24px_-8px_rgba(124,93,250,0.25)]"
-            />
+            {/* tilted gradient card */}
+            <svg viewBox="0 0 380 380" aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible drop-shadow-[0_24px_30px_rgba(79,70,229,0.28)]">
+              <defs>
+                <linearGradient id="card-fill" x1="0.2" y1="0" x2="0.6" y2="1">
+                  <stop offset="0%" stopColor="#b9a4fb" />
+                  <stop offset="50%" stopColor="#7266f1" />
+                  <stop offset="100%" stopColor="#4f8df7" />
+                </linearGradient>
+                {/* keeps the hoodie inside the card's bottom edge, head stays free */}
+                <clipPath id="portrait-clip" clipPathUnits="objectBoundingBox">
+                  <path transform="scale(0.0026316)" d="M -200 -80 H 460 V 260 L 322 335 Q 312 366 280 362 L 70 333 Q 40 328 36 300 L -200 260 Z" />
+                </clipPath>
+              </defs>
+              <path d="M 97 86 Q 110 42 155 52 L 311 85 Q 356 95 347 140 L 314 320 Q 305 365 259 359 L 74 333 Q 28 327 41 283 Z" fill="url(#card-fill)" />
+            </svg>
 
-            {/* tilted square gradient card framing the single portrait */}
-            <div className="relative z-10 -rotate-6 rounded-[28px] p-[2.5px] shadow-[0_26px_70px_-20px_rgba(124,93,250,0.32)] bg-gradient-to-tr from-[#7c5dfa] via-[#6366f1] to-[#60a5fa]">
-              <div className="relative rounded-[26px] bg-[#f8faff]/55 dark:bg-[#0b0f26]/40 backdrop-blur-sm p-1">
-                {/* single portrait scaled slightly larger so head/hair pop above the card */}
+            <Orbit half="back" />
+
+            {/* portrait: anchored to the right side of profile.png, empty left side is ignored */}
+            <div className="absolute inset-0 z-10 [clip-path:url(#portrait-clip)]">
               <img
                 src="/profile.png"
                 alt="Portrait of Bora Chork"
-                  className="w-full h-auto object-cover object-position-bottom-right rounded-[24px] scale-105"
-                />
-              </div>
+                className="absolute bottom-[5%] right-[1.5%] h-full w-auto max-w-none"
+              />
             </div>
 
-            {/* front </> badge layered over the card */}
-            <div className="absolute left-1/2 -translate-x-1/2 bottom-[40px] z-30 flex items-center gap-1.5 rounded-xl border border-white/60 bg-white/80 dark:border-white/10 dark:bg-[#0b0f26]/80 px-3 py-1.5 text-xs font-mono font-bold text-ink dark:text-white shadow-[0_10px_24px_-10px_rgba(15,23,42,0.15)]">
-              <Code2 className="h-3.5 w-3.5" />
-              &lt;/&gt;
+            <Orbit half="front" />
+
+            {/* </> badge, top left */}
+            <div className={`${badge} left-[9%] top-[14%] h-[16%] w-[16%] -rotate-12 text-[#0b0f2e] dark:text-white`}>
+              <Code2 className="h-1/2 w-1/2" strokeWidth={2.5} />
             </div>
 
-            {/* floating badges around the frame */}
-            {/* top-left </> badge (icon only) */}
-            <div className="absolute -top-5 -left-5 z-20 grid h-10 w-10 place-items-center rounded-xl border border-white/70 bg-white/80 dark:border-white/10 dark:bg-[#0b0f26]/80 text-primary shadow-[0_10px_24px_-10px_rgba(15,23,42,0.15)]">
-              <Code2 className="h-5 w-5" />
-            </div>
-            {/* right rocket/icon badge */}
-            <div className="absolute top-1/2 -translate-y-1/2 right-[-14px] z-20 grid h-12 w-12 place-items-center rounded-2xl border border-white/70 bg-white/80 dark:border-white/10 dark:bg-[#0b0f26]/80 text-primary shadow-[0_10px_24px_-10px_rgba(15,23,42,0.15)]">
-              <Rocket className="h-5 w-5" />
-            </div>
-            {/* bottom-right </> badge (icon only) */}
-            <div className="absolute -bottom-5 right-2 z-20 grid h-10 w-10 place-items-center rounded-xl border border-white/70 bg-white/80 dark:border-white/10 dark:bg-[#0b0f26]/80 text-primary shadow-[0_10px_24px_-10px_rgba(15,23,42,0.15)]">
-              <Code2 className="h-5 w-5" />
+            {/* rocket badge, right */}
+            <div className={`${badge} left-[84%] top-[35%] h-[14%] w-[14%] rotate-6 text-[#2563eb]`}>
+              <Rocket className="h-1/2 w-1/2 fill-current" />
             </div>
           </motion.div>
 
           {/* right copy */}
-          <div className="flex flex-col gap-6">
-            <SectionTitle
-              align="left"
-              eyebrow="About Me"
-              title="A developer who"
-              highlight="cares about craft."
-            />
+          <div className="flex flex-col gap-5">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={viewportOnce}
+              className="flex flex-col items-start gap-4"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ede9fe] to-[#dbeafe] px-4 py-1.5 text-sm font-semibold text-[#1e1b4b] dark:from-white/10 dark:to-white/5 dark:text-white">
+                <User className="h-4 w-4 fill-[#4f46e5] text-[#4f46e5]" />
+                About Me
+              </span>
 
-            {/* gradient accent bar underneath the headline */}
-            <div className="h-[4px] w-[96px] rounded-full bg-gradient-to-r from-primary via-secondary to-primary shadow-[0_0_16px_-4px_rgba(124,93,250,0.45)]" />
+              <h2 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-[#0b0f2e] dark:text-white sm:text-5xl xl:text-[56px]">
+                A developer who
+                <br />
+                <span className="bg-gradient-to-r from-[#9333ea] via-[#4f46e5] to-[#0284f8] bg-clip-text text-transparent">
+                  cares about
+                </span>{' '}
+                craft.
+              </h2>
+
+              <div className="h-[4px] w-[72px] rounded-full bg-gradient-to-r from-[#7c3aed] to-[#38bdf8]" />
+            </motion.div>
 
             <motion.div
               variants={fadeUp}
               initial="hidden"
               whileInView="show"
               viewport={viewportOnce}
-              className="flex flex-col gap-4 text-base leading-relaxed text-[#334155] dark:text-muted sm:text-lg"
+              className="flex flex-col gap-4 text-base leading-relaxed text-[#1e2a52] dark:text-muted sm:text-[17px]"
             >
               <p>
                 I&apos;m Bora Chork, a Full-Stack Developer who turns ideas into
@@ -137,18 +189,27 @@ export default function About() {
                   viewport={viewportOnce}
                   transition={{ delay: i * 0.1, duration: 0.5 }}
                   whileHover={{ y: -4 }}
-                  className="p-5 rounded-2xl border border-slate-200/60 bg-white/80 dark:border-white/10 dark:bg-[#0b0f26]/40 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.06)] dark:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.4)] transition-colors hover:border-primary/40 dark:hover:border-primary/30"
+                  className="relative overflow-hidden rounded-2xl border border-white bg-white/80 p-4 pb-5 shadow-[0_14px_34px_-14px_rgba(79,70,229,0.25)] dark:border-white/10 dark:bg-[#0b0f26]/40"
                 >
-                  <span className="mb-3 grid h-10 w-10 place-items-center rounded-xl border border-slate-200/50 bg-white dark:border-white/10 dark:bg-[#0b0f26]/30 text-sm transition-colors group-hover:border-primary/40">
-                    <s.icon className={`h-5 w-5 ${s.color}`} />
+                  <span
+                    className={`mb-3 grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br text-white shadow-lg ${s.iconBg}`}
+                  >
+                    <s.icon className="h-5 w-5" />
                   </span>
-                  <p className="text-2xl font-bold text-ink dark:text-white">{s.value}</p>
-                  <p className="mt-1 text-sm font-medium text-ink/85 dark:text-white/85">
+                  <p className="text-2xl font-extrabold leading-none text-[#0b0f2e] dark:text-white">
+                    {s.value}
+                  </p>
+                  <p className="mt-2 text-sm font-bold leading-tight text-[#0b0f2e] dark:text-white/90">
                     {s.label}
                   </p>
-                  <p className="mt-1 text-xs text-muted dark:text-muted/70">
+                  <p className="mt-1 text-xs text-[#334155] dark:text-muted/70">
                     {s.sub}
                   </p>
+
+                  {/* two-tone bottom line */}
+                  <div className="absolute bottom-0 left-2 right-6 h-[3px] rounded-full bg-indigo-100 dark:bg-white/10">
+                    <div className={`h-full w-1/2 rounded-full bg-gradient-to-r ${s.bar}`} />
+                  </div>
                 </motion.div>
               ))}
             </div>
